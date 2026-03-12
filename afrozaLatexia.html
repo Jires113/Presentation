@@ -367,6 +367,111 @@ section {
   border-radius: 2px;
   margin: 0 auto;
 }
+
+/* ── COLLABORATION CARD ── */
+.collab-card {
+  width: 100%;
+  max-width: 500px;
+  background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(0,210,255,0.25);
+  border-radius: 22px;
+  overflow: hidden;
+  position: relative;
+}
+.collab-card::before {
+  content: '';
+  position: absolute; top:0; left:0; right:0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--green), var(--cyan) 60%, transparent);
+}
+.collab-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  background: rgba(255,255,255,0.02);
+}
+.collab-icon { font-size: 26px; }
+.collab-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+.collab-sub {
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+  margin-top: 2px;
+  font-family: 'JetBrains Mono', monospace;
+}
+.collab-live {
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--green);
+  letter-spacing: 1px;
+  animation: blink 1.4s infinite;
+}
+.collab-body {
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.collab-code {
+  background: rgba(0,0,0,0.3);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.collab-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+}
+.avatar {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.av1 { background: rgba(255,121,198,0.3); color: #ff79c6; border: 1px solid #ff79c6; }
+.av2 { background: rgba(0,210,255,0.2);   color: var(--cyan); border: 1px solid var(--cyan); }
+.av3 { background: rgba(0,255,163,0.15);  color: var(--green); border: 1px solid var(--green); }
+.c-cm  { color: rgba(255,255,255,0.25); font-style: italic; }
+.c-kw  { color: #ff79c6; }
+.c-wh  { color: rgba(255,255,255,0.7); }
+.c-val { color: #f1fa8c; }
+.c-ok  { color: var(--green); }
+
+.collab-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tech-chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--cyan);
+  background: rgba(0,210,255,0.07);
+  border: 1px solid rgba(0,210,255,0.25);
+  border-radius: 6px;
+  padding: 4px 10px;
+  letter-spacing: 0.5px;
+}
+.collab-desc {
+  font-size: 13px;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.7;
+}
+.collab-desc strong { color: rgba(255,255,255,0.85); }
 </style>
 </head>
 <body>
@@ -460,6 +565,48 @@ section {
       <div class="feat-icon">🌍</div>
       <div class="feat-title">Made in Africa</div>
       <div class="feat-desc">Conçu pour les chercheurs et étudiants du continent</div>
+    </div>
+  </div>
+
+  <!-- COLLABORATION CARD -->
+  <div class="collab-card">
+    <div class="collab-header">
+      <span class="collab-icon">👥</span>
+      <div>
+        <div class="collab-title">Collaboration en temps réel</div>
+        <div class="collab-sub">Comme GitHub, mais pour LaTeX</div>
+      </div>
+      <span class="collab-live">● LIVE</span>
+    </div>
+
+    <div class="collab-body">
+      <div class="collab-code">
+        <div class="collab-line">
+          <span class="avatar av1">A</span>
+          <span class="c-cm">% Dr. Aminata — ligne 12</span>
+        </div>
+        <div class="collab-line">
+          <span class="avatar av2">K</span>
+          <span class="c-kw">\section</span><span class="c-wh">{</span><span class="c-val">Méthodologie</span><span class="c-wh">}</span>
+        </div>
+        <div class="collab-line">
+          <span class="avatar av3">M</span>
+          <span class="c-ok">✔ Merge accepté — conflit résolu</span>
+        </div>
+      </div>
+
+      <div class="collab-chips">
+        <span class="tech-chip">WebSocket</span>
+        <span class="tech-chip">Operational Transform</span>
+        <span class="tech-chip">Git-like versioning</span>
+        <span class="tech-chip">Branch & Merge</span>
+        <span class="tech-chip">Diff viewer</span>
+        <span class="tech-chip">Multi-cursor</span>
+      </div>
+
+      <div class="collab-desc">
+        Chaque collaborateur édite en simultané sur le <strong>même dépôt</strong>. Les modifications sont synchronisées via <strong>WebSocket</strong>, les conflits résolus par <strong>Operational Transform</strong> — exactement comme un <strong>merge request GitHub</strong>, sans quitter l'éditeur.
+      </div>
     </div>
   </div>
 </section>
