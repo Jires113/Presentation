@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Afroza Latexia</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --cyan: #00d2ff;
+  --green: #00ffa3;
+  --dark: #03091a;
+  --card: rgba(255,255,255,0.04);
+  --border: rgba(0,210,255,0.2);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark);
+  font-family: 'Outfit', sans-serif;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 10px; }
+
+/* ── FIXED BG ── */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.bg-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,210,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,210,255,0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+.glow-1 {
+  position: absolute; top: -20vh; left: 50%;
+  transform: translateX(-50%);
+  width: 140vw; height: 80vh;
+  background: radial-gradient(ellipse, rgba(0,180,255,0.18) 0%, transparent 65%);
+  animation: breathe 6s ease-in-out infinite;
+}
+.glow-2 {
+  position: absolute; bottom: 10vh; right: -20vw;
+  width: 80vw; height: 80vh;
+  background: radial-gradient(ellipse, rgba(0,255,160,0.12) 0%, transparent 65%);
+  animation: breathe 6s ease-in-out infinite 3s;
+}
+@keyframes breathe { 0%,100%{opacity:1} 50%{opacity:0.45} }
+
+/* ── SECTIONS ── */
+section {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 28px;
+}
+
+/* ══════════════════════════════
+   SECTION 1 — HERO
+══════════════════════════════ */
+.hero {
+  flex-direction: column;
+  text-align: center;
+  gap: 28px;
+}
+
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: rgba(0,255,163,0.07);
+  border: 1px solid rgba(0,255,163,0.3);
+  border-radius: 100px;
+  padding: 8px 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--green);
+}
+.live-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+  animation: blink 1.4s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+.hero-title {
+  font-size: clamp(48px, 12vw, 78px);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -2px;
+}
+.hero-title .grad {
+  background: linear-gradient(110deg, var(--cyan) 0%, var(--green) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: block;
+}
+
+.hero-sub {
+  font-size: clamp(15px, 3.5vw, 18px);
+  font-weight: 400;
+  color: rgba(255,255,255,0.45);
+  max-width: 420px;
+  line-height: 1.7;
+}
+.hero-sub strong { color: rgba(255,255,255,0.9); font-weight: 700; }
+
+.scroll-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255,255,255,0.2);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  animation: bounce 2s ease-in-out infinite;
+  margin-top: 10px;
+}
+.scroll-hint span { font-size: 20px; }
+@keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+
+/* ══════════════════════════════
+   SECTION 2 — CODE DEMO
+══════════════════════════════ */
+.demo-section {
+  flex-direction: column;
+  gap: 30px;
+}
+
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--cyan);
+  opacity: 0.7;
+  text-align: center;
+}
+
+.code-card {
+  width: 100%;
+  max-width: 500px;
+  background: rgba(0,0,0,0.5);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+}
+.code-card::before {
+  content: '';
+  position: absolute; top:0; left:0; right:0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan), var(--green) 60%, transparent);
+}
+.code-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 13px 18px;
+  background: rgba(255,255,255,0.03);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.dot { width: 11px; height: 11px; border-radius: 50%; }
+.d1{background:#ff5f57} .d2{background:#febc2e} .d3{background:#28c840}
+.code-file {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: rgba(255,255,255,0.3);
+  margin-left: 8px;
+}
+.ia-connected {
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--green);
+  background: rgba(0,255,163,0.1);
+  border: 1px solid rgba(0,255,163,0.3);
+  border-radius: 100px;
+  padding: 3px 10px;
+  letter-spacing: 1px;
+}
+.code-body {
+  padding: 20px 22px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(12px, 2.8vw, 14px);
+  line-height: 2.0;
+}
+.kw { color: #ff79c6; }
+.arg { color: #8be9fd; }
+.val { color: #f1fa8c; }
+.ok  { color: var(--green); }
+.cm  { color: rgba(255,255,255,0.22); font-style: italic; }
+
+/* Chat bubble IA */
+.ia-chat {
+  width: 100%;
+  max-width: 500px;
+  background: rgba(0,210,255,0.06);
+  border: 1px solid rgba(0,210,255,0.2);
+  border-radius: 16px;
+  padding: 16px 20px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.ia-avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cyan), var(--green));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.ia-text {
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.6;
+}
+.ia-text strong { color: #fff; font-weight: 700; }
+
+/* ══════════════════════════════
+   SECTION 3 — FEATURES
+══════════════════════════════ */
+.features-section {
+  flex-direction: column;
+  gap: 28px;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  width: 100%;
+  max-width: 500px;
+}
+.feat {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.3s;
+}
+.feat:hover { border-color: var(--cyan); }
+.feat-icon { font-size: 28px; }
+.feat-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+}
+.feat-desc {
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.5;
+}
+
+/* ══════════════════════════════
+   SECTION 4 — CTA FINAL
+══════════════════════════════ */
+.cta-section {
+  flex-direction: column;
+  gap: 32px;
+  text-align: center;
+}
+
+.cta-title {
+  font-size: clamp(34px, 9vw, 56px);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+}
+.cta-title .grad {
+  background: linear-gradient(110deg, var(--cyan), var(--green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cta-desc {
+  font-size: 15px;
+  color: rgba(255,255,255,0.4);
+  max-width: 340px;
+  line-height: 1.7;
+}
+
+.cta-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  background: linear-gradient(135deg, rgba(0,210,255,0.15), rgba(0,255,163,0.1));
+  border: 1.5px solid rgba(0,210,255,0.4);
+  border-radius: 20px;
+  padding: 22px 40px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.cta-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 60px rgba(0,210,255,0.2);
+}
+.cta-btn::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(0,210,255,0.08), transparent);
+  animation: sweep 2.5s linear infinite;
+}
+@keyframes sweep { 0%{transform:translateX(-100%)} 100%{transform:translateX(100%)} }
+.cta-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  position: relative;
+}
+.cta-url-text {
+  font-size: clamp(20px, 5.5vw, 28px);
+  font-weight: 900;
+  letter-spacing: -0.5px;
+  background: linear-gradient(110deg, var(--cyan), var(--green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+}
+.cta-sub {
+  font-size: 11px;
+  color: rgba(255,255,255,0.2);
+  position: relative;
+  letter-spacing: 1px;
+}
+
+.tagline {
+  font-size: 12px;
+  color: rgba(255,255,255,0.2);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  width: 60px; height: 2px;
+  background: linear-gradient(90deg, var(--cyan), var(--green));
+  border-radius: 2px;
+  margin: 0 auto;
+}
+</style>
+</head>
+<body>
+
+<!-- FIXED BACKGROUND -->
+<div class="bg">
+  <div class="bg-grid"></div>
+  <div class="glow-1"></div>
+  <div class="glow-2"></div>
+</div>
+
+<!-- ═══ SECTION 1 : HERO ═══ -->
+<section class="hero">
+  <div class="live-badge">
+    <div class="live-dot"></div>
+    Afroza Latexia · Disponible maintenant
+  </div>
+
+  <h1 class="hero-title">
+    Écris du LaTeX.<br>
+    <span class="grad">L'IA fait<br>le reste.</span>
+  </h1>
+
+  <p class="hero-sub">
+    L'éditeur <strong>intelligent</strong> pour rédiger tes articles, mémoires et thèses — <strong>sans prise de tête.</strong>
+  </p>
+
+  <div class="scroll-hint">
+    <span>↓</span>
+    Découvrir
+  </div>
+</section>
+
+<!-- ═══ SECTION 2 : DÉMO ═══ -->
+<section class="demo-section">
+  <div class="section-label">✦ Démo en direct</div>
+
+  <div class="code-card">
+    <div class="code-bar">
+      <div class="dot d1"></div>
+      <div class="dot d2"></div>
+      <div class="dot d3"></div>
+      <span class="code-file">main.tex</span>
+      <span class="ia-connected">⚡ IA Connectée</span>
+    </div>
+    <div class="code-body">
+      <div><span class="kw">\documentclass</span>{<span class="arg">article</span>}</div>
+      <div><span class="kw">\usepackage</span>[<span class="val">utf8</span>]{<span class="arg">inputenc</span>}</div>
+      <div><span class="kw">\title</span>{<span class="val">Impact de l'IA en Afrique</span>}</div>
+      <div><span class="kw">\author</span>{<span class="val">Dr. Aminata Diallo</span>}</div>
+      <div>&nbsp;</div>
+      <div><span class="cm">% 💬 "Ajoute un résumé avant l'intro"</span></div>
+      <div><span class="ok">✔ Résumé généré par l'IA</span></div>
+      <div>&nbsp;</div>
+      <div><span class="kw">\begin</span>{<span class="arg">document</span>}</div>
+      <div><span class="kw">\maketitle</span></div>
+      <div><span class="kw">\end</span>{<span class="arg">document</span>}</div>
+    </div>
+  </div>
+
+  <div class="ia-chat">
+    <div class="ia-avatar">🤖</div>
+    <div class="ia-text">
+      <strong>IA :</strong> J'ai ajouté un résumé structuré avec les objectifs de ta recherche, la méthodologie et les résultats attendus. Tu peux me demander de modifier le ton ou d'ajouter des références.
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 3 : FEATURES ═══ -->
+<section class="features-section">
+  <div class="section-label">✦ Pourquoi Afroza Latexia ?</div>
+  <div class="divider"></div>
+
+  <div class="features-grid">
+    <div class="feat">
+      <div class="feat-icon">🤖</div>
+      <div class="feat-title">IA intégrée</div>
+      <div class="feat-desc">Modifie, complète et corrige ton code LaTeX en langage naturel</div>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">⚡</div>
+      <div class="feat-title">Compilation rapide</div>
+      <div class="feat-desc">Visualise ton PDF en temps réel sans quitter l'éditeur</div>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">📁</div>
+      <div class="feat-title">Multi-fichiers</div>
+      <div class="feat-desc">Gère chapitres, images et bibliographies dans un projet unifié</div>
+    </div>
+    <div class="feat">
+      <div class="feat-icon">🌍</div>
+      <div class="feat-title">Made in Africa</div>
+      <div class="feat-desc">Conçu pour les chercheurs et étudiants du continent</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SECTION 4 : CTA ═══ -->
+<section class="cta-section">
+  <div class="divider"></div>
+
+  <h2 class="cta-title">
+    Prêt à écrire<br>
+    <span class="grad">plus vite ?</span>
+  </h2>
+
+  <p class="cta-desc">
+    Commence gratuitement dès aujourd'hui. Aucune installation, tout dans le navigateur.
+  </p>
+
+  <a href="https://afroza-latexia.studio/" target="_blank" class="cta-btn">
+    <span class="cta-eyebrow">Commencer gratuitement →</span>
+    <span class="cta-url-text">afroza-latexia.studio</span>
+    <span class="cta-sub">↗ Appuie pour ouvrir</span>
+  </a>
+
+  <div class="tagline">Éditeur LaTeX · Propulsé par l'IA</div>
+</section>
+
+</body>
+</html>
